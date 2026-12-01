@@ -675,3 +675,5 @@ body { padding: 0; background: #fff; }
 .faq-list details p { margin: 0 0 14px; color: var(--muted); line-height: 1.6; }
 .faq-list summary { list-style-position: inside; }
 .footer-contact .small a { color: var(--primary-dark); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+/* El antetítulo del hero vive dentro del H1 (para que el producto esté en el encabezado) sin cambiar su aspecto. */
+.hero h1 .eyebrow { line-height: 1.4; }

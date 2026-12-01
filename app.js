@@ -231,14 +231,21 @@
     return p;
   }
 
+  // El HTML estático trae la promoción visible (para quien no ejecuta JavaScript). Aquí se ajusta
+  // a config.js y, si ya no está activa (enabled:false o fecha vencida), se retira y se restablece la nota del pie.
+  var FOOT_NOTE_DEFAULT = "Los importes son estimados y el envío no está incluido. No se piden datos personales; tu selección se conserva solo mientras esta pestaña esté abierta.";
   function applyPromo() {
     var p = activePromo();
-    if (!p) return;
-    var bar = $("promo-bar");
+    var bar = $("promo-bar"), chip = $("hero-promo-chip");
+    if (!p) {
+      bar.hidden = true;
+      chip.hidden = true;
+      $("foot-note").textContent = FOOT_NOTE_DEFAULT;
+      return;
+    }
     $("promo-bar-badge").textContent = p.badge || "PROMOCIÓN";
     $("promo-bar-text").textContent = p.barText || p.title || "";
     bar.hidden = false;
-    var chip = $("hero-promo-chip");
     $("hero-promo-chip-text").textContent = p.title || "";
     chip.hidden = false;
     if (p.footNote) $("foot-note").textContent = p.footNote + " No se piden datos personales; tu selección se conserva solo mientras esta pestaña esté abierta.";
@@ -268,6 +275,7 @@
       if (!a) return;
       if (/facebook\.com/.test(a.href)) track("click_facebook", { link_location: "pie" });
       else if (/wa\.me/.test(a.href)) track("click_whatsapp", { link_location: "pie" });
+      else if (/^tel:/.test(a.href)) track("click_llamada", { link_location: "pie" }); // clic en "Llamar": no confirma que la llamada se realice
     });
   }
 
